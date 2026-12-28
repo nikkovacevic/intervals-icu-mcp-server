@@ -58,7 +58,7 @@ public class IntervalsService {
         LocalDate oldestRideLimit = LocalDate.now().minusDays(7);
         List<ICUActivitySummaryDTO> activities = intervalsClient.getActivities(oldestRideLimit.toString(), listOfFields, 7);
         return activities.stream()
-                .filter(activitySummary -> "Ride".equals(activitySummary.type()))
+                .filter(activitySummary -> "Ride".equals(activitySummary.type()) || "VirtualRide".equals(activitySummary.type()))
                 .max(Comparator.comparing(ICUActivitySummaryDTO::start_date_local));
     }
 
