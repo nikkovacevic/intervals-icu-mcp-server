@@ -34,12 +34,13 @@ public class ActivityRepository {
         table.putItem(activity);
     }
 
-    public List<Activity> getLast10Activities() {
+    public List<Activity> getLastFiveActivities() {
         // no problem with full table scan since I don't expect more than 100 rows.
         return table.scan()
                 .items()
                 .stream()
                 .sorted(Comparator.comparing(Activity::getDate, Comparator.nullsLast(Comparator.reverseOrder())))
+                .limit(5)
                 .toList();
     }
 }

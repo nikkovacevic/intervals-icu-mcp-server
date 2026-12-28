@@ -34,7 +34,7 @@ public class ActivityService {
     }
 
     public List<Activity> getLast10Activities() {
-        return repository.getLast10Activities();
+        return repository.getLastFiveActivities();
     }
 
     public ActivityAnalysisInput getLastRideData() {
@@ -51,7 +51,7 @@ public class ActivityService {
             throw new IllegalStateException("Activity found, but no intervals found!");
         }
         log.info("Last ride intervals fetched successfully");
-        List<Activity> pastActivities = repository.getLast10Activities();
+        List<Activity> pastActivities = repository.getLastFiveActivities();
         log.info("Summary of past activities fetched successfully");
 
         return new ActivityAnalysisInput(lastRide.get(), lastRideIntervals.get(), pastActivities);
